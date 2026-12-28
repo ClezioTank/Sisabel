@@ -173,6 +173,89 @@ details p{margin:12px 0 0;color:var(--muted);font-size:.86rem;line-height:1.7}
  body{padding-bottom:76px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Refinamento visual — interface suave e consistente */
+:root{
+ --radius:22px;
+ --radius-control:16px;
+ --shadow-soft:0 10px 30px rgba(23,35,31,.055);
+ --shadow-hover:0 20px 48px rgba(23,35,31,.12);
+}
+html{scroll-padding-top:100px}
+.site-header{background:rgba(251,250,247,.84);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px)}
+.brand-mark{border-radius:14px;box-shadow:0 2px 8px rgba(23,35,31,.045)}
+.nav a{padding:10px 0;transition:color .22s ease,opacity .22s ease}
+.btn{
+ min-height:50px;padding:0 23px;border-radius:var(--radius-control);
+ box-shadow:0 3px 9px rgba(23,35,31,.08);
+ letter-spacing:-.012em;
+ transition:background .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s cubic-bezier(.2,.75,.25,1);
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(23,35,31,.13)}
+.btn:active{transform:scale(.975);box-shadow:0 2px 6px rgba(23,35,31,.08)}
+.btn-light{box-shadow:0 2px 8px rgba(23,35,31,.035)}
+.btn-gold{box-shadow:0 3px 10px rgba(177,138,75,.18)}
+.menu-toggle{border-radius:14px;transition:background .2s ease,transform .2s ease}
+.menu-toggle:active{transform:scale(.96)}
+.hero-photo{border-radius:var(--radius);overflow:hidden;box-shadow:0 22px 55px rgba(23,35,31,.13)}
+.hero-caption{border-radius:18px;box-shadow:0 8px 28px rgba(23,35,31,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.trust-icon{border-radius:14px}
+.property-card{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-soft);transition:box-shadow .28s ease,transform .28s cubic-bezier(.2,.75,.25,1),border-color .28s ease}
+.property-card:hover{box-shadow:var(--shadow-hover);transform:translateY(-5px);border-color:#d9ded5}
+.property-photo{transition:transform .55s cubic-bezier(.2,.75,.25,1)}
+.property-card:hover .property-photo{transform:scale(1.025)}
+.property-photo .status{border-radius:999px;box-shadow:0 3px 12px rgba(23,35,31,.12);padding:9px 13px}
+.process-card,.info-card,.form-card,.detail-panel,.about-panel{border-radius:var(--radius);box-shadow:var(--shadow-soft)}
+.process-card{transition:transform .24s ease,box-shadow .24s ease}
+.process-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.about-panel{box-shadow:0 18px 45px rgba(23,35,31,.12)}
+.contact-band{border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 45px rgba(23,35,31,.13)}
+.field input,.field select,.field textarea{
+ min-height:50px;border-radius:13px;background:#fdfdfb;
+ transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.field textarea{min-height:112px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--green);background:#fff;box-shadow:0 0 0 4px rgba(36,75,61,.10)}
+.info-card{transition:transform .2s ease,border-color .2s ease}
+.info-card:hover{transform:translateY(-2px);border-color:#d5dcd4}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:18px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.25rem;font-weight:400;color:var(--gold);transition:transform .2s ease}
+details[open] summary::after{content:"−"}
+details p{max-width:720px}
+.detail-photo{border-radius:var(--radius);box-shadow:var(--shadow-soft)}
+.detail-panel{border-color:#e9e9e2}
+.fact{border-radius:13px}
+.text-link,.card-link{transition:color .2s ease,opacity .2s ease}
+.text-link:hover,.card-link:hover{color:var(--gold)}
+.mobile-quick-contact .btn{border-radius:18px;min-height:54px;box-shadow:0 10px 28px rgba(23,35,31,.22)}
+:focus-visible{outline:3px solid rgba(177,138,75,.72);outline-offset:4px;border-radius:10px}
+@media(max-width:700px){
+ .site-header{background:rgba(251,250,247,.92)}
+ .nav{background:rgba(251,250,247,.98);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+ .hero-photo{border-radius:20px}
+ .hero-caption{border-radius:15px}
+ .property-body{padding:22px}
+ .process-card{border-radius:18px}
+ .contact-band{border-radius:20px}
+ .form-card{padding:22px;border-radius:20px}
+ .detail-panel{padding:21px;border-radius:19px}
+ .mobile-quick-contact{bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@media(hover:none){
+ .property-card:hover,.process-card:hover,.info-card:hover{transform:none}
+ .property-card:hover .property-photo{transform:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .property-card,.process-card,.info-card,.btn,.menu-toggle{will-change:transform}
+}
+@media(prefers-reduced-motion:reduce){
+ .property-photo,.property-card,.process-card,.info-card,.btn,.menu-toggle{transition:none!important}
+}
+
+.motion-enabled .reveal-on-scroll{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.75,.25,1)}
+.motion-enabled .reveal-on-scroll.is-visible{opacity:1;transform:translateY(0)}
+
 </style>
 </head>
 <body>
@@ -314,6 +397,33 @@ details p{margin:12px 0 0;color:var(--muted);font-size:.86rem;line-height:1.7}
  }
  window.addEventListener('hashchange',showRoute);
  showRoute();
+
+ // Fecha a navegação móvel com Escape e mantém o estado acessível.
+ document.addEventListener('keydown',function(event){
+  if(event.key==='Escape'&&nav.classList.contains('open')){
+   nav.classList.remove('open');
+   menu.setAttribute('aria-expanded','false');
+   menu.setAttribute('aria-label','Abrir menu');
+   menu.textContent='☰';
+   menu.focus();
+  }
+ });
+
+ // Revelação discreta dos blocos durante a navegação, sem dependências externas.
+ if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const revealItems=document.querySelectorAll('.property-card,.process-card,.trust-item,.about-panel,.info-card,.form-card');
+  revealItems.forEach(function(item){item.classList.add('reveal-on-scroll');});
+  document.documentElement.classList.add('motion-enabled');
+  const observer=new IntersectionObserver(function(entries){
+   entries.forEach(function(entry){
+    if(entry.isIntersecting){
+     entry.target.classList.add('is-visible');
+     observer.unobserve(entry.target);
+    }
+   });
+  },{threshold:0.12,rootMargin:'0px 0px -24px 0px'});
+  revealItems.forEach(function(item){observer.observe(item);});
+ }
 })();
 </script>
 </body>
